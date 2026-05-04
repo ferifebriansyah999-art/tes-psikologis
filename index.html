@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tes Self-Esteem & EQ</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 20px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.box {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  color: white;
+}
+
+h3 {
+  text-align: center;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 14px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#hasil {
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Tes Self-Esteem & Emotional Intelligence</h2>
+
+<div class="box">
+<h3>Data Diri</h3>
+<input type="text" id="nama" placeholder="Nama">
+<input type="number" id="umur" placeholder="Umur">
+<select id="gender">
+<option value="">Jenis Kelamin</option>
+<option>Laki-laki</option>
+<option>Perempuan</option>
+</select>
+</div>
+
+<form id="formTes">
+<div class="box">
+<h3>Self-Esteem</h3>
+<div id="seContainer"></div>
+</div>
+
+<div class="box">
+<h3>Emotional Intelligence</h3>
+<div id="eqContainer"></div>
+</div>
+
+<button type="button" onclick="hitung()">Lihat Hasil</button>
+</form>
+
+<div id="hasil" class="box"></div>
+
+</div>
+
+<script>
+let seItems = [
+["Saya merasa diri saya berharga",false],
+["Saya bangga dengan diri saya",false],
+["Saya merasa memiliki kualitas yang baik",false],
+["Saya mampu menghargai diri sendiri",false],
+["Saya merasa setara dengan orang lain",false],
+["Saya puas dengan diri saya",false],
+["Saya merasa tidak berguna",true],
+["Saya sering merasa gagal",true],
+["Saya merasa tidak punya hal yang bisa dibanggakan",true],
+["Saya sering meremehkan diri sendiri",true],
+["Saya merasa kurang berharga dibanding orang lain",true],
+["Saya sulit menerima diri sendiri",true]
+];
+
+let eqItems = [
+["Saya menyadari emosi saya saat terjadi",false],
+["Saya tahu penyebab perasaan saya",false],
+["Saya bisa mengenali perubahan emosi saya",false],
+["Saya memahami kekuatan dan kelemahan diri",false],
+["Saya mampu mengontrol emosi negatif",false],
+["Saya tetap tenang saat tekanan tinggi",false],
+["Saya tidak mudah impulsif",false],
+["Saya bisa menahan amarah",false],
+["Saya tetap termotivasi meskipun gagal",false],
+["Saya memiliki tujuan hidup yang jelas",false],
+["Saya berusaha mencapai target pribadi",false],
+["Saya tidak mudah menyerah",false],
+["Saya memahami perasaan orang lain",false],
+["Saya peka terhadap kondisi emosional orang lain",false],
+["Saya bisa melihat dari sudut pandang orang lain",false],
+["Saya peduli terhadap orang lain",false],
+["Saya mudah berinteraksi dengan orang lain",false],
+["Saya mampu menyelesaikan konflik",false],
+["Saya bisa bekerja sama dengan baik",false],
+["Saya mampu membangun hubungan sosial",false]
+];
+
+function renderQuestions(){
+let seDiv = document.getElementById("seContainer");
+let eqDiv = document.getElementById("eqContainer");
+
+seItems.forEach((item,i)=>{
+seDiv.innerHTML += `<p>${i+1}. ${item[0]}</p>
+<select name="se${i}">
+${[1,2,3,4,5].map(v=>`<option value="${v}">${v}</option>`).join("")}
+</select>`;
+});
+
+eqItems.forEach((item,i)=>{
+eqDiv.innerHTML += `<p>${i+1}. ${item[0]}</p>
+<select name="eq${i}">
+${[1,2,3,4,5].map(v=>`<option value="${v}">${v}</option>`).join("")}
+</select>`;
+});
+}
+
+function hitung(){
+
+let nama = document.getElementById("nama").value || "Anonim";
+let umur = document.getElementById("umur").value || "-";
+let gender = document.getElementById("gender").value || "-";
+
+let f = document.forms["formTes"];
+
+let seScore=0;
+for(let i=0;i<12;i++){
+let val = parseInt(f["se"+i].value);
+if(i>=6) val = 6 - val;
+seScore += val;
+}
+
+let eqScore=0;
+for(let i=0;i<20;i++){
+let val = parseInt(f["eq"+i].value);
+eqScore += val;
+}
+
+let hasil = `
+<h3>Hasil Tes</h3>
+<p><b>Nama:</b> ${nama}</p>
+<p><b>Self-Esteem Score:</b> ${seScore}</p>
+<p><b>EQ Score:</b> ${eqScore}</p>
+`;
+
+document.getElementById("hasil").innerHTML = hasil;
+}
+
+window.onload = renderQuestions;
+</script>
+
+</body>
+</html>
