@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEEQ-PPA Pro 3.0 Full</title>
+<style>
+body{margin:0;font-family:Segoe UI,sans-serif;background:linear-gradient(135deg,#d9f4ff,#efe2ff,#e4ffe9);}
+.hero{padding:50px;text-align:center;color:#233;}
+.container{max-width:1100px;margin:auto;padding:20px;}
+.card{background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-radius:20px;padding:25px;box-shadow:0 8px 30px rgba(0,0,0,.12);}
+.q{margin:16px 0;padding:12px;border-radius:10px;background:#fafafa}
+.progress{height:18px;background:#ddd;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0%;background:#6aa9ff}
+button{padding:12px 18px;border:none;border-radius:12px;cursor:pointer}
+.result{display:none}
+</style>
+</head>
+<body>
+<div class="hero">
+<h1>🧠 SEEQ-PPA PRO 3.0</h1>
+<p>Screening Self-Esteem dan Emotional Intelligence</p>
+</div>
+
+<div class="container">
+<div class="card">
+<h2>Data Responden</h2>
+<input id="nama" placeholder="Nama" style="width:100%;padding:10px"><br><br>
+
+<div class="progress"><div class="bar" id="bar"></div></div><br>
+
+<form id="form"></form>
+
+<button onclick="hitung()">Analisis Hasil</button>
+
+<div id="hasil" class="result"></div>
+</div>
+</div>
+
+<script>
+const items=[
+["SE","Saya merasa memiliki banyak kelebihan."],
+["SE","Saya bangga terhadap diri saya."],
+["SE","Saya merasa berharga."],
+["SE","Saya mampu menghadapi tantangan."],
+["SE","Saya yakin pada kemampuan diri."],
+["SE","Saya sering merasa gagal.",true],
+["SE","Saya merasa tidak berguna.",true],
+["SE","Saya sering meremehkan diri sendiri.",true],
+["SE","Saya merasa lebih buruk dari orang lain.",true],
+["SE","Saya sulit menghargai diri sendiri.",true],
+["EQ","Saya mengenali emosi saya."],
+["EQ","Saya memahami penyebab emosi saya."],
+["EQ","Saya mampu mengendalikan emosi."],
+["EQ","Saya tetap tenang saat tertekan."],
+["EQ","Saya mudah berempati."],
+["EQ","Saya memahami perasaan orang lain."],
+["EQ","Saya mampu menyelesaikan konflik."],
+["EQ","Saya mampu bekerja sama."],
+["EQ","Saya mampu memotivasi diri."],
+["EQ","Saya optimis menghadapi kesulitan."]
+];
+
+const f=document.getElementById("form");
+items.forEach((it,i)=>{
+ let d=document.createElement("div");
+ d.className="q";
+ d.innerHTML="<b>"+(i+1)+".</b> "+it[1]+"<br>"+
+ [4,3,2,1].map(v=>`<label><input type='radio' name='q${i}' value='${it[2]?(5-v):v}'> ${["SS","S","TS","STS"][4-v]}</label>`).join(" ");
+ f.appendChild(d);
+});
+
+document.addEventListener("change",()=>{
+ let answered=document.querySelectorAll("input:checked").length;
+ document.getElementById("bar").style.width=(answered/items.length*100)+"%";
+});
+
+function kategori(v,max){
+ let p=v/max*100;
+ if(p>=80)return "Sangat Tinggi";
+ if(p>=60)return "Tinggi";
+ if(p>=40)return "Sedang";
+ if(p>=20)return "Rendah";
+ return "Sangat Rendah";
+}
+
+function hitung(){
+ let se=0,eq=0;
+ for(let i=0;i<items.length;i++){
+   let r=document.querySelector("input[name=q"+i+"]:checked");
+   if(!r){alert("Lengkapi seluruh item.");return;}
+   if(items[i][0]=="SE") se+=parseInt(r.value);
+   else eq+=parseInt(r.value);
+ }
+ let nama=document.getElementById("nama").value||"Responden";
+ let hs=document.getElementById("hasil");
+ hs.style.display="block";
+ hs.innerHTML=`
+ <hr>
+ <h2>Dashboard Hasil</h2>
+ <p><b>Nama:</b> ${nama}</p>
+ <p><b>Self-Esteem:</b> ${se}/40 - ${kategori(se,40)}</p>
+ <p><b>Emotional Intelligence:</b> ${eq}/40 - ${kategori(eq,40)}</p>
+ <h3>Interpretasi</h3>
+ <p>Self-esteem menggambarkan penilaian individu terhadap nilai dan kemampuan dirinya. Emotional intelligence menggambarkan kemampuan mengenali, memahami, dan mengelola emosi.</p>
+ <h3>Rekomendasi</h3>
+ <ul>
+ <li>Latihan refleksi diri dan jurnal syukur.</li>
+ <li>Meningkatkan keterampilan regulasi emosi.</li>
+ <li>Mengembangkan komunikasi asertif.</li>
+ <li>Mengikuti psikoedukasi kesehatan mental.</li>
+ </ul>
+ <button onclick="window.print()">Cetak Laporan</button>`;
+}
+</script>
+</body>
+</html>
